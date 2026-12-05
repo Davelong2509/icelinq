@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../cloudflare/src/worker.js';
+import {newPage,newBlock,themes,validatePage} from '../lib/model.js';
+import {renderPage,ownedMedia,imageType} from '../cloudflare/src/render.js';
+import {studioJS,studioHTML} from '../cloudflare/src/studio-assets.js';
+const origin='https://icelinq.example',doc={...newPage('SavvySphere Academy'),blocks:[{...newBlock('link','first'),url:'https://example.com'}]},html=renderPage(doc,'savvysphere');
+test('all theme presets validate',()=>{assert.equal(themes.length,12);for(const theme of themes)assert.ok(validatePage({...doc,style:{...doc.style,...theme}}));});
+test('public pages remain available without D1 or Supabase',async()=>{const env={PAGES:{get:async()=>({html,blocks:[]})}};const result=await worker.fetch(new Request(origin+'/savvysphere'),env);assert.equal(result.status,200);assert.match(await result.text(),/href="https:\/\/example.com\//);});
+test('no publication shows coming soon',async()=>{const r=await worker.fetch(new Request(origin),{PAGES:{get:async()=>null}});assert.equal(r.status,404);assert.match(await r.text(),/coming soon/);});
+test('private state rejects unauthenticated requests',async()=>{const r=await worker.fetch(new Request(origin+'/api/state'),{});assert.equal(r.status,401);});
+test('cross-origin writes rejected before access',async()=>{const r=await worker.fetch(new Request(origin+'/api/save',{method:'POST',headers:{Origin:'https://other.example'},body:'{}'}),{});assert.equal(r.status,403);});
+test('missing password fails closed',async()=>{const r=await worker.fetch(new Request(origin+'/api/login',{method:'POST',headers:{Origin:origin},body:'{}'}),{});assert.equal(r.status,503);});
+test('HTML content escaped; javascript links rejected',()=>{assert.match(renderPage({...doc,heading:'<script>alert(1)</script>'},'savvysphere'),/&lt;script&gt;/);assert.throws(()=>renderPage({...doc,blocks:[{...doc.blocks[0],url:'javascript:alert(1)'}]},'savvysphere'));});
+test('media ownership and signature validation',()=>{assert.ok(!ownedMedia('https://other.example/media/savvysphere/00000000-0000-4000-8000-000000000001',origin,'savvysphere'));assert.ok(ownedMedia(origin+'/media/savvysphere/00000000-0000-4000-8000-000000000001',origin,'savvysphere'));assert.equal(imageType(new TextEncoder().encode('<html>not an image</html>')),null);});
+test('studio has no external auth dependency',()=>{assert.ok(!studioHTML.includes('supabase'));assert.ok(!studioJS.includes('supabase'));assert.doesNotThrow(()=>new Function(studioJS.replace(/^import .*$/gm,'')));});
