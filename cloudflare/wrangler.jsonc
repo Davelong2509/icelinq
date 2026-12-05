@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "icelinq-public",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "vars": {
+    "SUPABASE_URL": "https://aphqauzpnjrnvlfwnbgn.supabase.co",
+    "DASHBOARD_ORIGIN": "https://REPLACE-DASHBOARD.example"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PAGES",
+      "id": "REPLACE_PAGES_KV_ID"
+    },
+    {
+      "binding": "MEDIA",
+      "id": "REPLACE_MEDIA_KV_ID"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "ANALYTICS",
+      "database_name": "icelinq-analytics",
+      "database_id": "REPLACE_D1_ID"
+    }
+  ]
+}
