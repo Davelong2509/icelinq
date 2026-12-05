@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {demo,newPage,newBlock} from '../lib/model.js';
+import {renderPage,slugOK,ownedMedia,imageType} from '../cloudflare/src/render.js';
+import worker from '../cloudflare/src/worker.js';
+const origin='https://public.example',slug='savvysphere';
+const html=renderPage(demo,slug);
+test('public HTML contains direct destinations, no Supabase dependency',()=>{assert.match(html,/href="https:\/\/savvyspheregroup\.com\//);assert.ok(!html.includes('supabase.co'));});
+test('HTML escaped and unsafe link rejected',()=>{assert.match(renderPage({...demo,heading:'<script>alert(1)</script>'},slug),/&lt;script&gt;/);assert.throws(()=>renderPage({...demo,blocks:[{...newBlock('link','bad'),url:'javascript:alert(1)'}]},slug));});
+test('media scoped by origin and slug',()=>{const id='00000000-0000-4000-8000-000000000001';assert.ok(ownedMedia(origin+'/media/'+slug+'/'+id,origin,slug));assert.ok(!ownedMedia(origin+'/media/other/'+id,origin,slug));assert.ok(!ownedMedia('https://other.example/media/'+slug+'/'+id,origin,slug));});
+test('image signatures reject arbitrary HTML',()=>{assert.equal(imageType(new TextEncoder().encode('<html>not an image</html>')),null);assert.equal(imageType(Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,0])),'image/png');});
+test('reserved public path rejected',()=>assert.equal(slugOK('media'),false));
+test('published page is delivered with neither Supabase nor D1 bindings available',async()=>{const env={PAGES:{get:async s=>s===slug?{html,blocks:[]}:null}};const res=await worker.fetch(new Request(origin+'/'+slug),env);assert.equal(res.status,200);assert.equal(await res.text(),html);assert.match(res.headers.get('content-security-policy'),/img-src 'self'/);const missing=await worker.fetch(new Request(origin+'/missing'),env);assert.equal(missing.status,404);});
+test('scheduled content is hidden until browser schedule check',()=>{const p=newPage();p.blocks=[{...newBlock('link','scheduled'),url:'https://example.com',starts:'2030-01-01T00:00:00Z'}];assert.match(renderPage(p,slug),/hidden data-start=/);});
+test('management routes reject untrusted origin before database calls',async()=>{const env={DASHBOARD_ORIGIN:'https://dashboard.example'};const res=await worker.fetch(new Request(origin+'/api/publish',{method:'POST',headers:{Origin:'https://evil.example'}}),env);assert.equal(res.status,403);});
+test('analytics failure does not break independent public page',async()=>{const env={PAGES:{get:async()=>({html,blocks:[]})},ANALYTICS:{prepare(){throw Error('D1 offline')}}};const e=await worker.fetch(new Request(origin+'/api/event',{method:'POST',headers:{'user-agent':'Browser','content-type':'application/json'},body:JSON.stringify({slug,kind:'view'})}),env);assert.equal(e.status,503);const p=await worker.fetch(new Request(origin+'/'+slug),env);assert.equal(p.status,200);});
