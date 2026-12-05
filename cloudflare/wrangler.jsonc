@@ -1,13 +1,8 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "icelinq",
   "main": "src/worker.js",
-  "compatibility_date": "2026-12-05",
+  "compatibility_date": "2025-12-01",
   "workers_dev": true,
-  "vars": {
-    "SUPABASE_URL": "https://aphqauzpnjrnvlfwnbgn.supabase.co",
-    "DASHBOARD_ORIGIN": "https://REPLACE-DASHBOARD.example"
-  },
   "kv_namespaces": [
     {
       "binding": "PAGES",

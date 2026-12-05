@@ -1,0 +1,10 @@
+{
+  "name": "icelinq-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check src/worker.js && node --check src/studio-assets.js",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}

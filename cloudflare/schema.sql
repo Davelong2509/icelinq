@@ -1,1 +1,0 @@
-CREATE TABLE IF NOT EXISTS daily (slug TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('view','click')), block_id TEXT NOT NULL, source TEXT NOT NULL, device TEXT NOT NULL, qr INTEGER NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(slug,day,kind,block_id,source,device,qr)) WITHOUT ROWID;

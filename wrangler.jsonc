@@ -1,0 +1,23 @@
+{
+  "name": "icelinq",
+  "main": "cloudflare/src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "PAGES",
+      "id": "f0d99f4473c04144a65c51765fa21168"
+    },
+    {
+      "binding": "MEDIA",
+      "id": "05b4f2a35c2946719b8edcb8df118293"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "ANALYTICS",
+      "database_name": "icelinq-analytics",
+      "database_id": "29f67c74-4d1a-4344-863f-9fc5acdf52bd"
+    }
+  ]
+}
