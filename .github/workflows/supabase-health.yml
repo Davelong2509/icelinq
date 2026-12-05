@@ -1,0 +1,37 @@
+name: Supabase health check
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: supabase-health
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: https://aphqauzpnjrnvlfwnbgn.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Check database readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$SUPABASE_PUBLISHABLE_KEY" != sb_publishable_* ]]; then
+            echo '::error::Configure the SUPABASE_PUBLISHABLE_KEY repository secret with a Supabase publishable key.'
+            exit 1
+          fi
+          if ! response=$(curl --fail --silent --show-error --connect-timeout 8 --max-time 15 --retry 2 --retry-delay 3 --retry-max-time 45 \
+            --request POST --header "apikey: $SUPABASE_PUBLISHABLE_KEY" --header 'Content-Type: application/json' \
+            --data '{}' "$SUPABASE_URL/rest/v1/rpc/icelinq_health"); then
+            echo '::error::Supabase readiness request failed. Check project status and configuration.'
+            exit 1
+          fi
+          if [[ "$response" != true ]]; then
+            echo '::error::Supabase readiness probe returned an unexpected result.'
+            exit 1
+          fi
+          echo 'IceLinq database is responding.'
+          echo 'Database readiness: healthy' >> "$GITHUB_STEP_SUMMARY"
