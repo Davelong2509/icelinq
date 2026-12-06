@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {designDefaults,headerLayouts,headerPreset,buttonAppearance,qrPalette,socialKind,opacityHex,validDesign} from '../lib/design.js';
+import {newPage,newBlock,validatePage,defaultStyle,fonts,themes} from '../lib/model.js';
+test('legacy documents remain compatible without new design fields',()=>{assert.ok(validatePage({heading:'Brand',bio:'Hello',avatar:'',style:{bg:'#ffffff',fg:'#222222',button:'#222222',buttonText:'#ffffff',gradient:'#dddddd'},blocks:[]}));});
+test('five valid header presets preserve shared defaults',()=>{assert.equal(headerLayouts.length,5);for(const layout of headerLayouts){const page=newPage();page.style={...page.style,...headerPreset(layout)};assert.equal(page.style.headerLayout,layout);assert.ok(validatePage(page));}});
+test('hero preset provides a full-height faded portrait',()=>{const h=headerPreset('hero');assert.equal(h.headerLayout,'hero');assert.ok(h.headerHeight>=350&&h.headerFade>0);});
+test('unsafe header image URLs and invalid numeric settings rejected',()=>{const p=newPage();p.titleLogo='javascript:alert(1)';assert.equal(validatePage(p),false);p.titleLogo='';p.style.headerZoom=999;assert.equal(validatePage(p),false);p.style.headerZoom=100;p.style.titleFont='not a font';assert.equal(validatePage(p),false);});
+test('valid separate title and banner images accepted',()=>{const p=newPage();p.titleLogo='https://example.com/logo.png';p.banner='https://example.com/banner.png';assert.ok(validatePage(p));});
+test('button styles honor custom radius, shadow, border and opacity',()=>{const b=buttonAppearance({...defaultStyle,shape:'custom',buttonRadius:33,buttonOpacity:50,buttonBorderWidth:2,buttonShadow:'floating'});assert.equal(b.borderRadius,33);assert.ok(b.background.endsWith('7f')||b.background.endsWith('80'));assert.ok(b.border.startsWith('2px'));assert.notEqual(b.boxShadow,'none');assert.equal(opacityHex(100),'ff');});
+test('per-link presentation validates',()=>{const p=newPage();p.blocks=[{...newBlock('link','test'),url:'https://example.com',presentation:'featured'}];assert.ok(validatePage(p));p.blocks[0].presentation='bad';assert.equal(validatePage(p),false);});
+test('QR palette rejects low contrast and inverted colours',()=>{assert.deepEqual(qrPalette('#ffffff','#000000'),{dark:'#161616',light:'#ffffff'});assert.deepEqual(qrPalette('#222222','#ffffff'),{dark:'#222222',light:'#ffffff'});assert.deepEqual(qrPalette('#aaaaaa','#bbbbbb'),{dark:'#161616',light:'#ffffff'});});
+test('social icon uses known hostname not substring',()=>{assert.equal(socialKind('https://www.instagram.com/brand'),'instagram');assert.equal(socialKind('https://instagram.com.evil.example'),'website');assert.equal(socialKind('https://youtu.be/example'),'youtube');});
+test('all 20 themes still validate with design defaults',()=>{assert.equal(themes.length,20);for(const t of themes)assert.ok(validDesign({...designDefaults,...t},fonts));});
