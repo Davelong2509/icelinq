@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {extractPalette,recommendations,contrast,newSticker,newSlide,qrLogoBounds} from '../lib/creative.js';
+import {newPage,newBlock,validatePage} from '../lib/model.js';
+test('dominant colours extracted and transparent pixels excluded',()=>{const pixels=new Uint8ClampedArray([100,60,120,255,100,60,120,255,255,255,255,0,10,20,30,255]);assert.deepEqual(extractPalette(pixels),['#643c78','#0a141e']);});
+test('all transparent images have no palette',()=>assert.deepEqual(extractPalette([255,255,255,0]),[]));
+test('three recommendations are valid and text contrast is at least 4.5',()=>{for(const vibe of ['editorial','minimal','bold'])for(const r of recommendations(['#c9a3cf','#785b86'],vibe,true)){const p=newPage();p.style={...p.style,...r.style};assert.ok(validatePage(p));assert.ok(contrast(r.style.bg,r.style.fg)>=4.5);assert.ok(contrast(r.style.button,r.style.buttonText)>=4.5);}});
+test('sticker bounds and unique ids enforced',()=>{const p=newPage();p.stickers=[newSticker('a')];assert.ok(validatePage(p));p.stickers[0].x=101;assert.equal(validatePage(p),false);p.stickers=[newSticker('a'),newSticker('a')];assert.equal(validatePage(p),false);});
+test('custom overlay URL validated',()=>{const p=newPage();p.stickers=[{...newSticker('a'),kind:'custom',image:'javascript:alert(1)'}];assert.equal(validatePage(p),false);});
+test('gallery accepts captions and rejects unsafe media',()=>{const p=newPage();p.blocks=[{...newBlock('gallery','g'),slides:[{...newSlide('s'),image:'https://example.com/photo.png',caption:'Portfolio'}]}];assert.ok(validatePage(p));p.blocks[0].slides[0].image='javascript:alert(1)';assert.equal(validatePage(p),false);});
+test('gallery limits and mode enforced',()=>{const p=newPage();p.blocks=[newBlock('gallery','g')];assert.ok(validatePage(p));p.blocks[0].galleryLayout='invalid';assert.equal(validatePage(p),false);p.blocks[0].galleryLayout='grid';p.blocks[0].slides=Array.from({length:13},(_,i)=>newSlide(String(i)));assert.equal(validatePage(p),false);});
+test('QR overlay stays centered and small',()=>{const b=qrLogoBounds(640,1);assert.ok(b.size<=640*.16);assert.ok(Math.abs(b.x+b.size/2-320)<=1);});
+test('legacy documents do not require creative settings',()=>{assert.ok(validatePage({heading:'Brand',bio:'Hello',style:{bg:'#ffffff'},blocks:[]}));});
