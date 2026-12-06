@@ -1,0 +1,1 @@
+export default function Brand({label=''}){return <div className="brand ice-brand"><img src="/brand/icelinq-mark.webp" width="40" height="40" alt=""/><div className="ice-wordmark">Ice<span>Linq</span></div>{label&&<span className="ice-brand-label">{label}</span>}</div>}

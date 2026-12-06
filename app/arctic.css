@@ -1,0 +1,106 @@
+/* Arctic Minimal: platform chrome only. Client bio styles remain authored by each workspace. */
+.icelinq-app {
+ --ink:#172d40;--muted:#526d82;--line:#d9e4ed;--paper:#f4f8fb;--accent:#216b9e;--white:#fff;--frost:#e5eff7;--glacier:#91c9e8;--focus:#176da7;
+ min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 95% 0%,#dcebf6 0%,transparent 48%),var(--paper);
+}
+.icelinq-app .ice-brand {gap:9px;min-width:0;white-space:nowrap;flex-shrink:0}
+.icelinq-app .ice-brand img {width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 3px #286c9b20)}
+.icelinq-app .ice-wordmark {font-size:24px;font-weight:780;letter-spacing:-1.3px;line-height:1;color:#172d40}
+.icelinq-app .ice-wordmark span {font:inherit;color:#2877ad;letter-spacing:inherit;display:inline}
+.icelinq-app .ice-brand-label {border-left:1px solid #d4e1eb;padding-left:12px;margin-left:4px;font-size:12px;color:#526d82;font-weight:500}
+.icelinq-app .topbar {min-height:68px;padding:12px 26px;background:#f8fbfde8;backdrop-filter:blur(14px);border-color:#d9e5ed;box-shadow:0 2px 10px #1e426a06;z-index:20}
+.icelinq-app .workspace {grid-template-columns:208px minmax(0,1fr);min-height:calc(100vh - 68px)}
+.icelinq-app .sidebar {position:sticky;top:68px;height:calc(100dvh - 68px);overflow:auto;background:linear-gradient(180deg,#edf4f9,#f5f8fb);border-color:var(--line);padding:24px 14px 18px;gap:5px}
+.icelinq-app .workspace-id {margin-bottom:23px;padding:5px 8px}
+.icelinq-app .mini-avatar,.icelinq-app .mark {background:#dcecf8;color:#216b9e;border:1px solid #c9deee}
+.icelinq-app .mini-avatar {font-family:inherit;font-size:19px;font-weight:650}
+.icelinq-app .nav {color:#425d72;border:1px solid transparent;font-size:13px;padding:12px 11px;min-height:44px}
+.icelinq-app .nav.selected {background:#dcecf8!important;color:#175a87!important;border-color:#c9dfef;box-shadow:0 1px 2px #1a54800b}
+.icelinq-app .nav:hover {background:#e5eff7!important;color:#175a87!important}
+.icelinq-app .eyebrow {color:#4d7793;font-size:10px;letter-spacing:1.5px}
+.icelinq-app .side-foot {padding:20px 8px 2px;color:var(--muted)}
+.icelinq-app .work-main {padding:34px clamp(16px,2.4vw,36px);max-width:1480px;width:100%;margin-inline:auto}
+.icelinq-app .section-title {gap:16px;margin-bottom:24px;align-items:flex-end}
+.icelinq-app .section-title h2 {font-size:clamp(26px,2.5vw,36px);letter-spacing:-1.2px;line-height:1.2}
+.icelinq-app .section-title.small {align-items:center;margin-bottom:14px}
+.icelinq-app .section-title p {font-size:13px}
+.icelinq-app .panel,.icelinq-app .studio-disclosure {background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 6px #153b5c05}
+.icelinq-app .panel {padding:20px}
+.icelinq-app .controls {gap:14px}
+.icelinq-app .editing-grid {grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr);gap:24px}
+.icelinq-app .primary {background:#216b9e;border:1px solid #216b9e;color:white;box-shadow:0 2px 5px #216b9e18;min-height:40px;font-size:13px;border-radius:9px}
+.icelinq-app .primary:hover {background:#19587f;border-color:#19587f}
+.icelinq-app .secondary {background:#fff;color:#294b64;border:1px solid #d5e2eb;border-radius:8px;min-height:38px;font-size:13px}
+.icelinq-app .secondary:hover {background:#edf5fa;border-color:#c5d9e7}
+.icelinq-app button:focus-visible,.icelinq-app a:focus-visible,.icelinq-app input:focus-visible,.icelinq-app textarea:focus-visible,.icelinq-app select:focus-visible,.icelinq-app summary:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.icelinq-app .bio :is(button,a):focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.icelinq-app input:not([type=checkbox]):not([type=range]):not([type=color]),.icelinq-app textarea,.icelinq-app select {border-color:#d9e5ed;background:#f9fbfd;min-height:42px;border-radius:8px}
+.icelinq-app .field>span {color:#38566c}
+.icelinq-app .toggle {color:#425c70;min-height:36px}
+.icelinq-app .block-head {flex-wrap:wrap}
+.icelinq-app .type-label {color:#4d7793}
+.icelinq-app .grip {color:#7390a5}
+.icelinq-app .block-actions button,.icelinq-app .preview-top button {color:#526d82;min-width:30px;min-height:30px}
+.icelinq-app .block-actions button:hover,.icelinq-app .preview-top button:hover {background:#e7f1f8;color:#195b88}
+.icelinq-app .block-panel details {border-color:#e2eaf1}
+.icelinq-app .block-panel summary {font-weight:550;padding:3px 0;color:#45647c;line-height:1.5}
+.icelinq-app .add-blocks {align-items:flex-start;gap:10px}
+.icelinq-app .add-link {flex:1;min-height:42px;text-transform:none;font-size:13px}
+.icelinq-app .more-blocks {flex:1;min-width:144px;border:1px solid var(--line);border-radius:9px;background:#f8fbfd}
+.icelinq-app .more-blocks summary {display:flex;justify-content:center;align-items:center;gap:7px;font-weight:600;cursor:pointer;list-style:none;padding:10px;min-height:40px}
+.icelinq-app .more-blocks summary::-webkit-details-marker,.icelinq-app .studio-disclosure summary::-webkit-details-marker {display:none}
+.icelinq-app .more-block-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+.icelinq-app .more-block-options button {white-space:normal;min-width:0;font-size:11px;min-height:36px;padding:5px}
+.icelinq-app .studio-disclosure>summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:650;padding:17px 20px;min-height:52px}
+.icelinq-app .studio-disclosure>summary svg {color:var(--muted);transition:transform .18s}
+.icelinq-app .studio-disclosure[open]>summary svg {transform:rotate(180deg)}
+.icelinq-app .studio-disclosure[open]>summary {border-bottom:1px solid var(--line)}
+.icelinq-app .disclosure-body {padding:16px 20px}
+.icelinq-app .disclosure-body>.panel {border:0;box-shadow:none;padding:0}
+.icelinq-app .disclosure-body>.panel>.design-section-title:first-child,.icelinq-app .disclosure-body>.panel>h3:first-child {display:none}
+.icelinq-app .disclosure-body>.fields {gap:14px}
+.icelinq-app .header-layout-visual {background:#e6f0f8}
+.icelinq-app .header-layout-visual i,.icelinq-app .header-layout-visual b {background:#709ab7}
+.icelinq-app .header-layout-visual span {background:#bfd4e3}
+.icelinq-app .header-layout-visual.hero i,.icelinq-app .header-layout-visual.banner:before,.icelinq-app .header-layout-visual.cutout i {background:linear-gradient(#709ab7,#e6f0f8)}
+.icelinq-app .header-layout-visual.banner i {border-color:#e6f0f8}
+.icelinq-app .theme:hover,.icelinq-app .recommendation-card:hover {border-color:#6ea7cc}
+.icelinq-app .preview {top:88px;background:linear-gradient(160deg,#ecf4fa,#e3edf5);border:1px solid #d5e3ee;padding:16px;box-shadow:0 8px 22px #17456908}
+.icelinq-app .preview-top {color:#3f637e;letter-spacing:1px}
+.icelinq-app .preview-top .selected {background:#d4e7f6!important;color:#195b88!important}
+.icelinq-app .device {border-color:#243b4b;background:#243b4b;box-shadow:0 18px 40px #15374e26;max-width:334px}
+.icelinq-app .device.desktop {max-width:none}
+.icelinq-app .device-screen {height:clamp(400px,calc(100dvh - 240px),680px);overscroll-behavior:contain}
+.icelinq-app .preview-caption {font-size:11px;line-height:1.5}
+.icelinq-app .save-status {display:flex;align-items:center;gap:7px;color:#4a6478;max-width:260px;overflow-wrap:anywhere}
+.icelinq-app .status-indicator {width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#629883}
+.icelinq-app .status-pending {background:#718da4}
+.icelinq-app .status-error {background:#b24852}
+.icelinq-app .chart i {background:#216b9e}
+.icelinq-app .chart b {background:#8ebbd6}
+.icelinq-app .chart-legend {color:#216b9e}
+.icelinq-app .chart-legend span {color:#527d9a}
+.icelinq-app .metric progress {accent-color:#216b9e}
+.icelinq-app .notice {background:#e4eff7;color:#254f6f}
+.icelinq-app .gallery-editor .panel {background:#f8fbfd}
+.icelinq-app .welcome {background:#fbfdff;grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+.icelinq-app .welcome-left {padding:40px clamp(24px,5vw,78px);gap:36px}
+.icelinq-app .welcome h1 {font-size:clamp(43px,5.3vw,78px);letter-spacing:-.055em;line-height:1.03}
+.icelinq-app .welcome h1 em {color:#2877ad;font-style:normal;font-family:inherit;font-weight:650}
+.icelinq-app .welcome-right {background:radial-gradient(ellipse at 75% 15%,#f8fcff 0%,#e2eff8 40%,#c6dfef 100%);border-left:1px solid #d9e5ee}
+.icelinq-app .welcome-right .device {transform:rotate(-2deg);box-shadow:0 28px 60px #163b5c26;max-width:320px}
+.icelinq-app .welcome-orbit {width:130%;height:35%;border:1px solid #ffffffc0;transform:rotate(-35deg)}
+.icelinq-app .welcome-copy>p {margin-bottom:25px}
+.icelinq-app .hub {padding:44px 24px;max-width:1100px}
+.icelinq-app .hub h1 {font-size:clamp(34px,4vw,48px);letter-spacing:-2px}
+.icelinq-app .workspace-card:hover {border-color:#90b9d4;box-shadow:0 6px 16px #1745690b}
+.icelinq-app .empty-workspaces {display:grid;justify-items:center;text-align:center;gap:10px;padding:28px;color:var(--muted)}
+.icelinq-app .empty-workspaces h3 {color:var(--ink)}
+.icelinq-app .hub>.empty-workspaces {margin-top:24px}
+.icelinq-app .loading {display:grid;gap:12px;justify-content:center;text-align:center;padding:15vh 24px}
+.icelinq-app .login-center .auth-form {width:min(100%,420px)}
+.icelinq-app .mobile-view-switch {display:none}
+@media(min-width:761px) and (max-width:1140px){.icelinq-app .workspace{grid-template-columns:164px minmax(0,1fr)}.icelinq-app .work-main{padding:24px 17px}.icelinq-app .editing-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:14px}.icelinq-app .panel{padding:15px}.icelinq-app .section-title{align-items:flex-start;flex-direction:column}.icelinq-app .preview{padding:12px}.icelinq-app .header-layout-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.icelinq-app .topbar{padding:10px 12px;position:relative;min-height:58px;flex-wrap:wrap}.icelinq-app .ice-brand img{width:34px;height:34px}.icelinq-app .ice-wordmark{font-size:22px}.icelinq-app .ice-brand-label{display:none}.icelinq-app .top-actions{gap:5px}.icelinq-app .top-actions .secondary{font-size:11px;min-height:35px;padding:7px}.icelinq-app .save-status{font-size:11px;max-width:100%;order:3}.icelinq-app .workspace{display:block;min-height:calc(100vh - 58px)}.icelinq-app .sidebar{position:sticky;top:0;height:auto;display:flex;flex-direction:row;overflow:auto;padding:8px 10px;gap:5px;background:#f3f8fc;z-index:10;border-bottom:1px solid var(--line);border-right:0;scrollbar-width:none}.icelinq-app .nav{min-height:38px;padding:8px 10px;font-size:12px}.icelinq-app .work-main{padding:20px 12px}.icelinq-app .section-title{align-items:flex-start;flex-direction:column;margin-bottom:15px}.icelinq-app .section-title>.inline{width:100%;justify-content:space-between;gap:8px}.icelinq-app .section-title h2{font-size:28px}.icelinq-app .mobile-view-switch{display:flex;background:#e3edf5;border:1px solid #d1e1ed;border-radius:10px;padding:4px;gap:4px;margin-bottom:14px}.icelinq-app .mobile-view-switch button{flex:1;border:0;min-height:38px;border-radius:7px;background:transparent;color:#496b84;font-weight:600}.icelinq-app .mobile-view-switch button[aria-pressed=true]{background:#fff;color:#195b88;box-shadow:0 1px 4px #173b5e12}.icelinq-app .editing-grid{display:flex;flex-direction:column;gap:12px}.icelinq-app .editing-grid[data-mobile-mode=edit]>.preview{display:none}.icelinq-app .editing-grid[data-mobile-mode=preview]>.controls{display:none}.icelinq-app .preview{position:relative;top:auto;padding:12px;width:100%}.icelinq-app .device-screen{height:clamp(440px,66dvh,650px)}.icelinq-app .panel{padding:15px}.icelinq-app .disclosure-body{padding:14px}.icelinq-app .studio-disclosure>summary{padding:15px}.icelinq-app .welcome{grid-template-columns:1fr}.icelinq-app .welcome-left{padding:26px 22px}.icelinq-app .welcome-right{min-height:600px;padding:25px;border-left:0;border-top:1px solid var(--line)}.icelinq-app .welcome h1{font-size:clamp(42px,9vw,62px)}.icelinq-app .hub{padding:24px 16px}.icelinq-app .header-layout-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.icelinq-app .studio-disclosure>summary svg{transition:none}.icelinq-app .welcome-right .device{transform:none}}
