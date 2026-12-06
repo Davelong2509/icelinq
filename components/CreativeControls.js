@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useState,useEffect,useRef} from 'react';
 import {newSticker,newSlide,stickerKinds,stickerSymbols,recommendations} from '../lib/creative';
 import {paletteFromFile,paletteFromImage} from '../lib/creative-media';
 import {safeUrl} from '../lib/model';
@@ -25,7 +25,9 @@ export function GalleryEditor({block:b,edit,imageField}){
 export function Recommendations({page,edit}){
  const [palette,setPalette]=useState([]),[vibe,setVibe]=useState('editorial'),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[source,setSource]=useState('avatar');
  const sources={avatar:page.avatar,banner:page.banner,logo:page.titleLogo,wallpaper:page.style?.backgroundImage};
- async function extract(task){setBusy(true);setStatus('Extracting colours…');try{const p=await task();setPalette(p);setStatus('Palette ready. Apply any suggested design below.');}catch(err){setStatus(err.message);}finally{setBusy(false);}}
+ const run=useRef(0),selectedURL=safeUrl(sources[source]);
+ async function extract(task){const id=++run.current;setBusy(true);setStatus('Extracting colours…');try{const p=await task();if(id===run.current){setPalette(p);setStatus('Palette ready. Apply any suggested design below.');}}catch(err){if(id===run.current){setPalette([]);setStatus(err.message);}}finally{if(id===run.current)setBusy(false);}}
+ useEffect(()=>{if(selectedURL)extract(()=>paletteFromImage(selectedURL));else{setPalette([]);setStatus('');setBusy(false);}return()=>{run.current++;};},[selectedURL,source]);
  const suggestions=recommendations(palette,vibe,Boolean(safeUrl(page.avatar)));
  return <section className="panel fields creative-controls"><div className="design-section-title"><h3>Design recommendations</h3><small>LOCAL DESIGN ENGINE</small></div><p className="design-note">Build a coordinated design from your photograph or logo. Analysis happens in your browser, not through an AI service.</p>
  <Select label="Design direction" value={vibe} options={['editorial','minimal','bold']} onChange={setVibe}/>
