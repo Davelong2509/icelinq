@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {themes,newPage,newBlock,demo,validatePage,safeUrl,activeBlock,youtubeEmbed,slugify} from '../lib/model.js';
-test('12 independent theme presets',()=>{assert.equal(themes.length,12);assert.equal(new Set(themes.map(t=>t.name)).size,12)});
+test('20 independent theme presets',()=>{assert.equal(themes.length,20);assert.equal(new Set(themes.map(t=>t.name)).size,20)});
 test('valid initial configurations',()=>{assert.ok(validatePage(newPage('Example')));assert.ok(validatePage(demo));for(const theme of themes){const p=newPage();p.style={...p.style,...theme};assert.ok(validatePage(p))}});
 test('reject dangerous and malformed destinations',()=>{for(const u of ['javascript:alert(1)','data:text/html,x','https://user:pass@example.com','bad','//example.com'])assert.equal(safeUrl(u),null);assert.equal(safeUrl('https://example.com'),'https://example.com/')});
 test('duplicate block IDs rejected',()=>{const p=newPage();const b=newBlock();p.blocks=[b,b];assert.equal(validatePage(p),false)});

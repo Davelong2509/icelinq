@@ -1,4 +1,4 @@
-# IceLinq — v0.1 foundation
+# IceLinq Premium — v0.2
 
 A reusable, white-label link-in-bio builder. SavvySphere is a demo configuration, not a hardcoded tenant. No billing, email delivery, or paid APIs are included.
 
@@ -6,7 +6,7 @@ A reusable, white-label link-in-bio builder. SavvySphere is a demo configuration
 
 Install Node.js 20.9+ (prefer a supported LTS). Clone the repository and run:
 ```sh
-git clone https://github.com/Davelong2509/icelinq.git
+git clone --branch icelinq-premium https://github.com/Davelong2509/icelinq.git
 cd icelinq
 npm install
 npm test
@@ -48,3 +48,13 @@ The database migration creates a read-only readiness RPC that returns only a boo
 The deployed application also exposes `GET /api/health` with HTTP 200 or 503 and no private details. Public pages always query current published data first. On transient upstream failures (timeout/network, 429 or 5xx), a previously fetched published snapshot can be served for up to five minutes from the last successful fetch, per warm server instance (64 entries maximum). Successful unpublish/not-found responses and nonretryable API failures clear the cached snapshot. No shared durable cache is provisioned, so cold starts, instance changes, or longer outages can show a friendly retry screen instead. During a database outage, recently unpublished content could remain visible for the short fallback window; do not rely on instant takedowns during outages. Images hosted on an unavailable storage service may not load. Analytics may be lost during outages; no fake events are generated. Admin edits and authentication still need a working database. Restore paused projects from the Supabase dashboard. Do not use this as an uptime SLA.
 
 Run `npm test` for model and fallback tests and `npm run build` before deployment.
+
+## Premium branch and deployment isolation
+
+**Do not merge this branch into main.** Main is the independently deployed SavvySphere Cloudflare Worker. Deploy `icelinq-premium` as a new, separate Next.js project with production branch `icelinq-premium`; never attach it to the SavvySphere deployment or reuse its public URL. The restored app contains no Cloudflare integration. Disable Cloudflare preview builds for this branch in the existing Worker if needed; main remains unchanged. Vercel Hobby is eligible personal/noncommercial testing only; select a compliant plan/host for client production.
+
+Use the existing IceLinq Supabase project `aphqauzpnjrnvlfwnbgn`, with its existing admin/workspaces. Configure the three variables in .env.example privately on the new deployment. The premium migration `supabase/premium.sql` is already applied to this project; only run it once for a fresh installation after base schema, hardening and health SQL. Existing Supabase data is retained; the separate SavvySphere Worker data is not migrated.
+
+New features: 20 themes, FAQ blocks, spotlight and pulse emphasis, device-specific destinations, optional campaign redirect to an active external link, non-overwriting outbound UTM parameters, SEO and social metadata, 30 recent publication snapshots with draft restore, 365-day/custom/all-recorded-history insights, traffic/device/link filters and detailed CSV export. Campaign redirect and analytics require client JavaScript; redirects are disabled when the public snapshot is served from the transient fallback cache. Reports cap at 100,000 aggregate rows per query. No unique visitor, city/country, billing, AI, external marketing integration or protected-link PIN features are implemented. The version history is tenant-scoped through RLS; restoring never automatically republishes. No additional paid APIs introduced.
+
+Supabase Free can still pause after inactivity; the existing SavvySphere site does not rely on it, but Premium public pages do. The previous optional scheduled health workflow only runs on the default branch in GitHub, so it will not run automatically while main contains the standalone Worker. Do not claim always-on availability. Verify production build, tenant login, publication, uploads, analytics, routing and version restore after deploying.
